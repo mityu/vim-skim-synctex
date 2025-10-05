@@ -10,7 +10,7 @@ export default class Application {
     tex2pdfFunctionId: undefined,
     readingBar: false,
     serverHost: "localhost",
-    serverPort: 8080,
+    serverPort: 0,
     autoActive: false,
     autoQuit: false,
   };
@@ -37,7 +37,11 @@ export default class Application {
       this.attachListener();
       this.attachedBuf = await func.expand(this.denops, "%:p") as string;
       this.autocmdName = await this.createAutocmd();
-      await this.server.serve(this.option.serverHost, this.option.serverPort);
+      await this.server.serve(
+        this.denops,
+        this.option.serverHost,
+        this.option.serverPort,
+      );
       await helper.echo(this.denops, "synctex start");
     }
   }

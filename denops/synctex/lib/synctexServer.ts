@@ -4,7 +4,11 @@ export default class SynctexSever {
   private server?: Deno.HttpServer<Deno.NetAddr>;
   private observer?: (request: Request) => ObserverResponseType;
 
-  public async serve(hostname: string, port: number): Promise<void> {
+  public async serve(
+    denops: Denops,
+    hostname: string,
+    port: number,
+  ): Promise<void> {
     if (this.server) {
       await this.server.shutdown();
       this.server = undefined;
@@ -23,6 +27,7 @@ export default class SynctexSever {
         return new Response();
       }
     });
+    func.setenv(denops, "VIM_SYNCTEX_PORT", this.server?.addr.port);
   }
 
   public setListener(func: (request: Request) => ObserverResponseType) {
